@@ -4,16 +4,13 @@ from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 
-# 1. قراءة البيانات
 X, y = load_digits(n_class=2, return_X_y=True)
 
-# 2. تقسيم البيانات وتطبيع القيم (Normalization) من 0 لـ 1
 X_train, X_test, y_train, y_test = train_test_split(
     X / 16.0, y, test_size=0.25, stratify=y, random_state=42
 )
 print("Train:", X_train.shape, "Test:", X_test.shape)
 
-# 3. إنشاء وتدريب الشبكة العصبية (ANN)
 net = MLPClassifier(
     hidden_layer_sizes=(8,),
     activation="tanh",
@@ -35,7 +32,6 @@ for i in range(epochs):
 pred = net.predict(X_test)
 print(f"Test accuracy: {net.score(X_test, y_test):.1%}")
 
-# 4. عرض أول 6 صور اختبار مع التوقع
 fig, axes = plt.subplots(1, 6, figsize=(10, 2))
 for i, ax in enumerate(axes):
   ax.imshow(X_test[i].reshape(8, 8), cmap="gray")
@@ -44,7 +40,6 @@ for i, ax in enumerate(axes):
 plt.tight_layout()
 plt.show()
 
-# 5. رسم منحنى الفقد، الدقة، ومصفوفة الارتباك (Confusion Matrix)
 steps = range(1, epochs + 1)
 fig, ax = plt.subplots(1, 3, figsize=(12, 3))
 
